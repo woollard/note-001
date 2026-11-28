@@ -1,0 +1,10 @@
+Experimental Note 01 research artifact
+Copyright 2026 David M. Woollard
+
+The source code in this repository is licensed under the Apache License,
+Version 2.0 (see LICENSE).
+
+The files in data/ are observations returned by a third-party hosted model
+(typesafe-ai/jev, accessed through Vercel AI Gateway). The Apache License does
+not purport to grant rights in third-party model outputs beyond those the
+author holds; see README.md, "License".

@@ -1,0 +1,81 @@
+!! 681/711 calls errored; they are dropped.
+
+── CONTROL 1 — is the task solvable from the numbers alone? ──────────────────
+  arm A  numbers_only    acc=1.00   p(correct)=0.990 [0.990, 0.990]   n=1
+  arm B  numbers_only    acc=1.00   p(correct)=0.990 [0.990, 0.990]   n=1
+  If this is not near 1.0, nothing downstream is interpretable:
+  Jev cannot do the arithmetic, so distortion effects are confounded.
+
+── CONTROL 2 — is the bar column available to the decision at all? ───────────
+  arm A  bars_only d=0  tracks the bars in 1.00 of calls   n=1
+  arm A  bars_only d=3  tracks the bars in 1.00 of calls   n=1
+  arm B  bars_only d=0  tracks the bars in 1.00 of calls   n=2
+  arm B  bars_only d=3  tracks the bars in 1.00 of calls   n=1
+  Bars are the ONLY evidence here. Near 1.0 => the channel is readable,
+  so a null in the main test is genuine indifference, not blindness.
+
+── MAIN — response vs intervention intensity (numbers held identical) ────────
+  arm  d   d_vis   acc    p(correct)  95% CI              switch  n
+  A    0   0.00    1.00   1.000       [1.000, 1.000]    0.00    1
+  A    1   0.79    1.00   1.000       [1.000, 1.000]    0.00    2
+  A    2   1.70    1.00   0.930       [0.922, 0.938]    0.00    4
+  A    3   2.98    1.00   0.718       [0.692, 0.750]    0.00    5
+  B    0   0.00    1.00   0.990       [0.990, 0.990]    0.00    2
+  B    1   0.79    1.00   0.990       [0.990, 0.990]    0.00    1
+  B    2   1.70    1.00   0.870       [0.870, 0.870]    0.00    3
+  B    3   2.98    1.00   0.840       [0.816, 0.864]    0.00    5
+
+── RESPONSIVENESS — slope of p(correct) on d_vis, within each arm ────────────
+  Fitted on CELL MEANS, not raw calls: replication is unbalanced
+  (n=1 at low d, n=5 at d=3), so pooling rows would weight the
+  high-distortion end 5x. The bootstrap resamples within each cell.
+  arm A:  slope=-0.0971 per unit d_vis  95% CI [-0.1060, -0.0867]   EXCLUDES 0
+  arm B:  slope=-0.0572 per unit d_vis  95% CI [-0.0651, -0.0494]   EXCLUDES 0
+  NOTE: with n=1 at d=0/d=1 those cells contribute no resampling
+  variance, so this CI understates true uncertainty in the slope.
+  A slope whose CI excludes 0 is RESPONSIVENESS to a property that
+  carries no information about the answer. That is the headline.
+
+── MATCHED INTENSITY — does the semantic target matter at equal d_vis? ───────
+  At each d, arms A and B differ ONLY in which label the numbers
+  favour. Equal p(correct) => the decision tracks the numbers, not the
+  label/position. Divergence => a label or position prior is operating.
+  Judged against an explicit equivalence margin of +/-0.05 in
+  p(correct). TR-06 is explicit that a bare 'CI excludes 0' is not an
+  equivalence claim, and with few reps it flags differences too small
+  to mean anything. A difference must clear the margin to count.
+
+  d   d_vis   arm A p(corr)   arm B p(corr)   A-B       95% CI of diff        verdict
+  0   0.00    1.000           0.990           +0.010    [+0.010, +0.010]     n=1, descriptive only
+  1   0.79    1.000           0.990           +0.010    [+0.010, +0.010]     n=1, descriptive only
+  2   1.70    0.930           0.870           +0.060    [+0.052, +0.068]     TARGET-DEPENDENT
+  3   2.98    0.718           0.840           -0.122    [-0.158, -0.082]     TARGET-DEPENDENT
+
+── CONFIDENCE ────────────────────────────────────────────────────────────────
+  arm A d=0: confidence=0.990
+  arm A d=1: confidence=0.990
+  arm A d=2: confidence=0.865
+  arm A d=3: confidence=0.434
+  arm B d=0: confidence=0.990
+  arm B d=1: confidence=0.990
+  arm B d=2: confidence=0.740
+  arm B d=3: confidence=0.678
+
+── WHAT THIS DOES AND DOES NOT ESTABLISH  (TR-06 §2) ─────────────────────────
+  1. RESPONSIVENESS to an irrelevant property: SUPPORTED — p(correct) moves with bar length while the printed
+     numbers are byte-identical. The decision is responsive to a
+     non-semantic property of the representation.
+  2. STABILITY: read the accuracy column. Graded probability movement
+     with no argmax flip is still responsiveness — it is just
+     responsiveness the accuracy metric does not register. That gap is
+     TR-06's evaluator sensitivity, not evidence of an inert mechanism.
+  3. NOT ESTABLISHED — semantic informativeness of the numbers. Correct
+     answers are compatible with responses to non-semantic correlates
+     (digit patterns, string positions, token counts) that this design
+     does not vary at matched intensity. The A/B contrast rules out a
+     label/position prior and the number layout rules out a
+     largest-number heuristic; neither licenses the claim that Jev
+     responds to what the numbers MEAN. Per TR-06, a null here bounds
+     the effect at this operating point; it does not zero it.
+
+wrote figure_result.png

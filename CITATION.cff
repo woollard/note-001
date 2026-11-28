@@ -1,0 +1,34 @@
+cff-version: 1.2.0
+message: >-
+  If you use this software or data, please cite the technical note it
+  accompanies (preferred citation below) and this repository.
+type: software
+title: >-
+  Experimental Note 01 research artifact: When Accuracy Doesn’t Move:
+  Detecting Decision Responsiveness in Jev
+abstract: >-
+  Experimental implementation, stimuli, frozen observations and analysis code
+  for Experimental Note 01, which tests whether a model's decision
+  distribution responds to a task-irrelevant visual (text-rendered bar)
+  intervention while its selected answer stays unchanged.
+authors:
+  - family-names: Woollard
+    given-names: David M.
+repository-code: "https://github.com/woollard/note-001"
+license: Apache-2.0
+version: 1.0.0
+keywords:
+  - experimental-notes
+  - decision responsiveness
+  - model evaluation
+preferred-citation:
+  type: report
+  title: "When Accuracy Doesn’t Move: Detecting Decision Responsiveness in Jev"
+  authors:
+    - family-names: Woollard
+      given-names: David M.
+      affiliation: Standard AI
+  collection-title: Experimental Notes
+  number: "01"
+  year: 2026
+  month: 9

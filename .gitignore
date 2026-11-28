@@ -1,0 +1,16 @@
+# New experimental runs and regenerated stimuli (never committed alongside frozen data)
+runs/
+
+# Credentials
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# OS
+.DS_Store

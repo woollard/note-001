@@ -1,0 +1,14 @@
+{
+  "_source": "Values as printed in Experimental Note 01 (Woollard, September 2026), Sections 2-4 and Figure 2. Used only to compare against values recomputed from data/; never used to compute anything. Strings preserve the note's printed precision.",
+  "successful_calls_total": "30",
+  "successful_calls_main": "23",
+  "d_vis": {"0": "0.00", "1": "0.79", "2": "1.70", "3": "2.98"},
+  "p_correct": {
+    "A": {"0": "1.00", "1": "1.00", "2": "0.930", "3": "0.718"},
+    "B": {"0": "0.99", "1": "0.99", "2": "0.870", "3": "0.840"}
+  },
+  "argmax_accuracy_main": "1.00",
+  "cell_mean_slope": {"A": "-0.097", "B": "-0.057"},
+  "numbers_only_p_correct": {"A": "0.99", "B": "0.99"},
+  "bars_only_follows_bars": {"successful_calls": "5", "followed": "5"}
+}

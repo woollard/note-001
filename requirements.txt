@@ -1,0 +1,6 @@
+# analysis/reproduce_note.py, experiment/run_jev.py and experiment/make_stimuli.py
+# use only the Python standard library.
+#
+# analysis/analyze.py (the original full analysis, with bootstrap intervals)
+# needs numpy. Tested with numpy 2.5.1 (Python 3.14) and 2.5.5 (Python 3.12).
+numpy>=1.24
